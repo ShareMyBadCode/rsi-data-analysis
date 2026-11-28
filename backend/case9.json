@@ -1,0 +1,197 @@
+{
+  "id": "@cn.edu.whu/FLOW_MEMORY_QUERY_CASE9",
+  "name": "FLOW_MEMORY_QUERY_CASE9",
+  "type": "flow",
+  "title": "case9 · NAS 购买决策（个性化）",
+  "description": "骨架 P · 偏好个性化 · Retrieve 偏好 topic 匹配 + 跳过 Resolve/Aggregate：直接注入偏好事实，让 Answer 个性化作答。",
+  "params": [
+    {
+      "title": "上下文ID",
+      "name": "contextId",
+      "type": "String",
+      "notnull": true
+    },
+    {
+      "title": "问题",
+      "name": "question",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "title": "回答",
+      "name": "answer",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N3",
+      "type": "event",
+      "title": "case9 问题解析：NAS 购买决策",
+      "reference": "FLOW_CODE_QUERY_PARSE",
+      "params": [
+        {
+          "title": "问题",
+          "name": "question",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "type": "event",
+      "title": "case9 查询扩展：NAS/backup 同义词",
+      "reference": "FLOW_CODE_QUERY_EXPAND",
+      "params": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "type": "event",
+      "title": "case9 多路检索：偏好话题匹配",
+      "reference": "FLOW_CODE_RETRIEVE",
+      "params": [
+        {
+          "title": "上下文ID",
+          "name": "contextId",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N65",
+      "type": "event",
+      "title": "case9 语义筛选：外部硬盘+NAS 便利",
+      "reference": "FLOW_CODE_SEMANTIC_FILTER",
+      "params": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "筛选结果",
+          "name": "filtered_result",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N8",
+      "type": "event",
+      "title": "case9 作答：个性化建议",
+      "reference": "FLOW_CODE_ANSWER",
+      "params": [
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "计算结果",
+          "name": "computed_result",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "问题",
+          "name": "question",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "回答",
+          "name": "answer",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "N3",
+      "condition": "true"
+    },
+    {
+      "source": "N3",
+      "target": "N4",
+      "condition": "true"
+    },
+    {
+      "source": "N4",
+      "target": "N5",
+      "condition": "true"
+    },
+    {
+      "source": "N5",
+      "target": "N65",
+      "condition": "true"
+    },
+    {
+      "source": "N65",
+      "target": "N8",
+      "condition": "true"
+    },
+    {
+      "source": "N8",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

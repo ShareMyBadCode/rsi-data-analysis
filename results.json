@@ -1,0 +1,72 @@
+[
+  {
+    "case": 1,
+    "qid": "e61a7584",
+    "gold": "9 months",
+    "answer": "Based on your memory records, you mentioned having Luna for **about 9 months** (as of your conversation in late September 2023).\n\n**Personalized Suggestion:**\nSince you enjoy keeping Luna active and engaged, and have previously expressed interest in **interactive climbing walls**, **wall-mounted toys**, and getting a **pet camera**, these would be excellent additions to her routine. They align with your goal of providing mental stimulation and monitoring her well-being when you're not home.",
+    "seconds": 159.8
+  },
+  {
+    "case": 2,
+    "qid": "2698e78f",
+    "gold": "every week",
+    "answer": "Based on your memory evidence from November 2023, you mentioned seeing Dr. Smith **every week**. However, there was an earlier mention in the same period stating **every two weeks**, suggesting a possible change or correction in your schedule during that time. The most recent specific note in November indicates a weekly frequency.",
+    "seconds": 271.8
+  },
+  {
+    "case": 3,
+    "qid": "a2f3aa27",
+    "gold": "1300",
+    "answer": "根据记忆证据，您最近一次提到的 Instagram 粉丝数是**接近 1300 个**（记录于 2023 年 5 月 28 日）。\n\n鉴于您希望针对主要来自 **US、UK 和 Australia** 的受众增长粉丝，建议您在发帖时继续使用更具体的 niche 标签（如您偏好的 **#contentcreation** 或 **#digitalmarketing**），这有助于提高参与度并帮助您稳固及突破这一粉丝里程碑。",
+    "seconds": 135.3
+  },
+  {
+    "case": 4,
+    "qid": "2c63a862",
+    "gold": "14 days",
+    "answer": "根据记忆证据，您与房地产代理 Rachel 开始合作的日期是 **2022 年 2 月 15 日**，而您看到心仪房子的日期是 **2022 年 3 月 1 日**。\n\n计算这段时间的天数：\n*   2022 年 2 月剩余天数（2 月共 28 天）：28 - 15 = 13 天\n*   2022 年 3 月天数：1 天\n*   总计：13 + 1 = 14 天\n\n因此，您花了 **14 天** 找到心仪的房子。",
+    "seconds": 81.8
+  },
+  {
+    "case": 5,
+    "qid": "9a707b82",
+    "gold": "a chocolate cake",
+    "answer": "根据记忆证据，您提到的是为朋友的生日派对烤的**巧克力蛋糕**（记录时间为 2022-04-03，上周末）。\n\n鉴于您对**学习更多烹饪技巧**感兴趣，建议您可以尝试探索蛋糕装饰技巧或进阶烘焙方法，这不仅能提升您的烹饪技能，还能让未来的朋友聚会美食更加出色。",
+    "seconds": 112.6
+  },
+  {
+    "case": 6,
+    "qid": "gpt4_59149c78",
+    "gold": "The Metropolitan Museum of Art",
+    "answer": "根据记忆证据，您在 2023 年 1 月 15 日（相对于当前日期 2023 年 2 月 1 日约两周前）曾提到 attended the \"Ancient Civilizations\" exhibit at the **Metropolitan Museum of Art**（大都会艺术博物馆）。\n\n虽然证据中未明确使用“艺术相关活动”且精确为“两周前”的措辞（记录显示为 1 月 15 日当天，距 2 月 1 日约 17 天），但这是记忆证据中唯一符合时间范围且与艺术/文化展览相关的活动记录。\n\n**活动地点：** 大都会艺术博物馆 (Metropolitan Museum of Art)",
+    "seconds": 156.8
+  },
+  {
+    "case": 7,
+    "qid": "5a7937c8",
+    "gold": "3 days",
+    "answer": "根据记忆证据，您在 12 月共参与了 **3 天** 的信仰相关活动。具体记录如下：\n\n1.  **12 月 10 日**：参与了教堂的年度假日食品驱动活动（church's annual holiday food drive），负责分类捐赠和为有需要的家庭打包箱子。\n2.  **12 月 17 日**：在教堂进行了关于信仰及其在日常生活中应用的圣经学习（Bible study）。\n3.  **12 月 24 日**：与家人一起在圣玛丽教堂（St. Mary's Church）参加了圣诞夜午夜弥撒（midnight mass）。\n\n**个性化建议：**\n注意到您对食品银行或食品储藏室的志愿者机会特别感兴趣（曾在 12 月 10 日参与过教堂的食品驱动活动），建议您未来可以继续关注社区内的食品银行志愿项目，这既能延续您的信仰实践，也能满足您服务社区的偏好。",
+    "seconds": 92.2
+  },
+  {
+    "case": 8,
+    "qid": "d905b33f",
+    "gold": "20%",
+    "answer": "Based on your memory evidence, the book from your favorite author was originally priced at **$30**, and you purchased it for **$24** after a discount.\n\nThis means you received a **20% discount** on the book.",
+    "seconds": 55.0
+  },
+  {
+    "case": 9,
+    "qid": "1da05512",
+    "gold": "preference rubric",
+    "answer": "根据记忆证据，您之前提到过**已经在使用外部硬盘备份文件**，但您认为**NAS 会更方便并提供更多存储空间**。这表明您已经有了升级存储方案的具体需求和倾向。\n\n关于是“现在购买”还是“等待”，记忆中没有明确记录您计划在等待特定型号或降价。不过，您最近（5 月 26 日）提到过**正在跟踪支出并注意到最近在礼物上花费较多**，这可能意味着需要稍微留意当下的预算状况。\n\n**个性化建议：**\n鉴于您已经明确认识到 NAS 比外部硬盘更便捷且存储更大，且记忆中没有显示您在等待特定事件，如果当前预算允许，**现在购买**可能更符合您之前表达的需求。建议结合您最近的支出跟踪情况，确保不影响其他财务目标后再做决定。\n\n（注：关于具体的购买时机计划，记忆中未明确提及。）",
+    "seconds": 137.8
+  },
+  {
+    "case": 10,
+    "qid": "3f1e9474",
+    "gold": "Sarah",
+    "answer": "根据记忆证据，您曾与 **Sarah** 进行过关于命运的对话。\n\n具体细节显示，您最近与朋友 Sarah 聊天时，她提到“凡事皆有原因”（everything happens for a reason），这引发了您对自身命运信念的思考。您随后在与助手的交流中也多次提到这次与 Sarah 的对话，并探讨了命运与显化欲望的概念。",
+    "seconds": 48.6
+  }
+]

@@ -1,0 +1,641 @@
+{
+  "case": 8,
+  "qid": "d905b33f",
+  "contextId": "ctx0",
+  "question": "Current Date: 2023/05/24 (Wed) 05:52,\n\n Now Answer the Question: What percentage discount did I get on the book from my favorite author?",
+  "elements": [
+    {
+      "id": "@com.horsecoder.memory/FLOW_CODE_QUERY_PARSE",
+      "name": "case8 问题解析：购书折扣百分比",
+      "type": "model",
+      "color": "#69c0ff",
+      "x": 80,
+      "y": 200,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.memory/FLOW_CODE_QUERY_PARSE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "case8 问题解析：购书折扣百分比",
+              "name": "FLOW_CODE_QUERY_PARSE",
+              "id": "@com.horsecoder.memory/FLOW_CODE_QUERY_PARSE",
+              "pk": [
+                "id"
+              ],
+              "fields": [
+                {
+                  "notes": "规则判别操作类型 COUNT/SUM/DIFF/DATE_DIFF/PLAIN",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 问题解析：购书折扣百分比"
+                }
+              ],
+              "order": "id desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.memory/FLOW_CODE_QUERY_PARSE",
+              "modelId": "@com.horsecoder.memory/FLOW_CODE_QUERY_PARSE",
+              "isCollapse": false,
+              "x": 80,
+              "y": 200
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "规则判别操作类型 COUNT/SUM/DIFF/DATE_DIFF/PLAIN",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 问题解析：购书折扣百分比"
+                }
+              }
+            ],
+            "skill": {
+              "reference": "FLOW_CODE_QUERY_PARSE",
+              "nodeId": "N3",
+              "description": "规则判别操作类型 COUNT/SUM/DIFF/DATE_DIFF/PLAIN"
+            },
+            "familyId": "com.horsecoder.memory",
+            "thirdParty": false,
+            "size": {
+              "width": 125,
+              "height": 75
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.memory/FLOW_CODE_QUERY_EXPAND",
+      "name": "case8 查询扩展：discount 同义词",
+      "type": "model",
+      "color": "#69c0ff",
+      "x": 340,
+      "y": 200,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.memory/FLOW_CODE_QUERY_EXPAND",
+            "model": {
+              "module": "sys",
+              "modelTitle": "case8 查询扩展：discount 同义词",
+              "name": "FLOW_CODE_QUERY_EXPAND",
+              "id": "@com.horsecoder.memory/FLOW_CODE_QUERY_EXPAND",
+              "pk": [
+                "id"
+              ],
+              "fields": [
+                {
+                  "notes": "14 组同义词扩展，消除词法零交集",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 查询扩展：discount 同义词"
+                }
+              ],
+              "order": "id desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.memory/FLOW_CODE_QUERY_EXPAND",
+              "modelId": "@com.horsecoder.memory/FLOW_CODE_QUERY_EXPAND",
+              "isCollapse": false,
+              "x": 340,
+              "y": 200
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "14 组同义词扩展，消除词法零交集",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 查询扩展：discount 同义词"
+                }
+              }
+            ],
+            "skill": {
+              "reference": "FLOW_CODE_QUERY_EXPAND",
+              "nodeId": "N4",
+              "description": "14 组同义词扩展，消除词法零交集"
+            },
+            "familyId": "com.horsecoder.memory",
+            "thirdParty": false,
+            "size": {
+              "width": 125,
+              "height": 75
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.memory/FLOW_CODE_RETRIEVE",
+      "name": "case8 多路检索：书价 $30/$24 事实",
+      "type": "model",
+      "color": "#69c0ff",
+      "x": 600,
+      "y": 200,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.memory/FLOW_CODE_RETRIEVE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "case8 多路检索：书价 $30/$24 事实",
+              "name": "FLOW_CODE_RETRIEVE",
+              "id": "@com.horsecoder.memory/FLOW_CODE_RETRIEVE",
+              "pk": [
+                "id"
+              ],
+              "fields": [
+                {
+                  "notes": "事实倒排 top20 + 块BM25 top5 + 偏好topic top10",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 多路检索：书价 $30/$24 事实"
+                }
+              ],
+              "order": "id desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.memory/FLOW_CODE_RETRIEVE",
+              "modelId": "@com.horsecoder.memory/FLOW_CODE_RETRIEVE",
+              "isCollapse": false,
+              "x": 600,
+              "y": 200
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "事实倒排 top20 + 块BM25 top5 + 偏好topic top10",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 多路检索：书价 $30/$24 事实"
+                }
+              }
+            ],
+            "skill": {
+              "reference": "FLOW_CODE_RETRIEVE",
+              "nodeId": "N5",
+              "description": "事实倒排 top20 + 块BM25 top5 + 偏好topic top10"
+            },
+            "familyId": "com.horsecoder.memory",
+            "thirdParty": false,
+            "size": {
+              "width": 125,
+              "height": 75
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.memory/FLOW_CODE_SEMANTIC_FILTER",
+      "name": "case8 语义筛选：30 与 24",
+      "type": "model",
+      "color": "#69c0ff",
+      "x": 860,
+      "y": 200,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.memory/FLOW_CODE_SEMANTIC_FILTER",
+            "model": {
+              "module": "sys",
+              "modelTitle": "case8 语义筛选：30 与 24",
+              "name": "FLOW_CODE_SEMANTIC_FILTER",
+              "id": "@com.horsecoder.memory/FLOW_CODE_SEMANTIC_FILTER",
+              "pk": [
+                "id"
+              ],
+              "fields": [
+                {
+                  "notes": "LLM 从候选事实挑与问题直接相关的 value",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 语义筛选：30 与 24"
+                }
+              ],
+              "order": "id desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.memory/FLOW_CODE_SEMANTIC_FILTER",
+              "modelId": "@com.horsecoder.memory/FLOW_CODE_SEMANTIC_FILTER",
+              "isCollapse": false,
+              "x": 860,
+              "y": 200
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "LLM 从候选事实挑与问题直接相关的 value",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 语义筛选：30 与 24"
+                }
+              }
+            ],
+            "skill": {
+              "reference": "FLOW_CODE_SEMANTIC_FILTER",
+              "nodeId": "N65",
+              "description": "LLM 从候选事实挑与问题直接相关的 value"
+            },
+            "familyId": "com.horsecoder.memory",
+            "thirdParty": false,
+            "size": {
+              "width": 125,
+              "height": 75
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.memory/FLOW_CODE_AGGREGATE",
+      "name": "case8 确定性计算：(30-24)/30=20%",
+      "type": "model",
+      "color": "#69c0ff",
+      "x": 1120,
+      "y": 200,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.memory/FLOW_CODE_AGGREGATE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "case8 确定性计算：(30-24)/30=20%",
+              "name": "FLOW_CODE_AGGREGATE",
+              "id": "@com.horsecoder.memory/FLOW_CODE_AGGREGATE",
+              "pk": [
+                "id"
+              ],
+              "fields": [
+                {
+                  "notes": "纯 Java 计算（COUNT/SUM/DIFF/DATE_DIFF）",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 确定性计算：(30-24)/30=20%"
+                }
+              ],
+              "order": "id desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.memory/FLOW_CODE_AGGREGATE",
+              "modelId": "@com.horsecoder.memory/FLOW_CODE_AGGREGATE",
+              "isCollapse": false,
+              "x": 1120,
+              "y": 200
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "纯 Java 计算（COUNT/SUM/DIFF/DATE_DIFF）",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 确定性计算：(30-24)/30=20%"
+                }
+              }
+            ],
+            "skill": {
+              "reference": "FLOW_CODE_AGGREGATE",
+              "nodeId": "N7",
+              "description": "纯 Java 计算（COUNT/SUM/DIFF/DATE_DIFF）"
+            },
+            "familyId": "com.horsecoder.memory",
+            "thirdParty": false,
+            "size": {
+              "width": 125,
+              "height": 75
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.memory/FLOW_CODE_ANSWER",
+      "name": "case8 作答：20%",
+      "type": "model",
+      "color": "#69c0ff",
+      "x": 1380,
+      "y": 200,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.memory/FLOW_CODE_ANSWER",
+            "model": {
+              "module": "sys",
+              "modelTitle": "case8 作答：20%",
+              "name": "FLOW_CODE_ANSWER",
+              "id": "@com.horsecoder.memory/FLOW_CODE_ANSWER",
+              "pk": [
+                "id"
+              ],
+              "fields": [
+                {
+                  "notes": "LLM 注入证据+计算结果作答，矛盾时以证据为准",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 作答：20%"
+                }
+              ],
+              "order": "id desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.memory/FLOW_CODE_ANSWER",
+              "modelId": "@com.horsecoder.memory/FLOW_CODE_ANSWER",
+              "isCollapse": false,
+              "x": 1380,
+              "y": 200
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "LLM 注入证据+计算结果作答，矛盾时以证据为准",
+                  "name": "io",
+                  "length": "128",
+                  "type": "String",
+                  "fieldTitle": "case8 作答：20%"
+                }
+              }
+            ],
+            "skill": {
+              "reference": "FLOW_CODE_ANSWER",
+              "nodeId": "N8",
+              "description": "LLM 注入证据+计算结果作答，矛盾时以证据为准"
+            },
+            "familyId": "com.horsecoder.memory",
+            "thirdParty": false,
+            "size": {
+              "width": 125,
+              "height": 75
+            }
+          }
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "@com.horsecoder.memory/L0",
+      "name": "数据流",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 205,
+          "y": 237.5
+        },
+        {
+          "x": 340,
+          "y": 237.5
+        }
+      ],
+      "fromElementId": "@com.horsecoder.memory/FLOW_CODE_QUERY_PARSE",
+      "toElementId": "@com.horsecoder.memory/FLOW_CODE_QUERY_EXPAND",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.memory/L0",
+            "relation": {
+              "relationType": "ONE2ONE",
+              "modelMainKey": [
+                "id"
+              ],
+              "relationName": "L0",
+              "modelMainId": "@com.horsecoder.memory/FLOW_CODE_QUERY_PARSE",
+              "modelRelatedKey": [
+                "id"
+              ],
+              "modelRelatedId": "@com.horsecoder.memory/FLOW_CODE_QUERY_EXPAND",
+              "relationTitle": "数据流",
+              "id": "@com.horsecoder.memory/L0"
+            },
+            "link": {
+              "id": "@com.horsecoder.memory/L0",
+              "relationId": "@com.horsecoder.memory/L0",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.memory/L1",
+      "name": "数据流",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 465,
+          "y": 237.5
+        },
+        {
+          "x": 600,
+          "y": 237.5
+        }
+      ],
+      "fromElementId": "@com.horsecoder.memory/FLOW_CODE_QUERY_EXPAND",
+      "toElementId": "@com.horsecoder.memory/FLOW_CODE_RETRIEVE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.memory/L1",
+            "relation": {
+              "relationType": "ONE2ONE",
+              "modelMainKey": [
+                "id"
+              ],
+              "relationName": "L1",
+              "modelMainId": "@com.horsecoder.memory/FLOW_CODE_QUERY_EXPAND",
+              "modelRelatedKey": [
+                "id"
+              ],
+              "modelRelatedId": "@com.horsecoder.memory/FLOW_CODE_RETRIEVE",
+              "relationTitle": "数据流",
+              "id": "@com.horsecoder.memory/L1"
+            },
+            "link": {
+              "id": "@com.horsecoder.memory/L1",
+              "relationId": "@com.horsecoder.memory/L1",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.memory/L2",
+      "name": "数据流",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 725,
+          "y": 237.5
+        },
+        {
+          "x": 860,
+          "y": 237.5
+        }
+      ],
+      "fromElementId": "@com.horsecoder.memory/FLOW_CODE_RETRIEVE",
+      "toElementId": "@com.horsecoder.memory/FLOW_CODE_SEMANTIC_FILTER",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.memory/L2",
+            "relation": {
+              "relationType": "ONE2ONE",
+              "modelMainKey": [
+                "id"
+              ],
+              "relationName": "L2",
+              "modelMainId": "@com.horsecoder.memory/FLOW_CODE_RETRIEVE",
+              "modelRelatedKey": [
+                "id"
+              ],
+              "modelRelatedId": "@com.horsecoder.memory/FLOW_CODE_SEMANTIC_FILTER",
+              "relationTitle": "数据流",
+              "id": "@com.horsecoder.memory/L2"
+            },
+            "link": {
+              "id": "@com.horsecoder.memory/L2",
+              "relationId": "@com.horsecoder.memory/L2",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.memory/L3",
+      "name": "数据流",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 985,
+          "y": 237.5
+        },
+        {
+          "x": 1120,
+          "y": 237.5
+        }
+      ],
+      "fromElementId": "@com.horsecoder.memory/FLOW_CODE_SEMANTIC_FILTER",
+      "toElementId": "@com.horsecoder.memory/FLOW_CODE_AGGREGATE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.memory/L3",
+            "relation": {
+              "relationType": "ONE2ONE",
+              "modelMainKey": [
+                "id"
+              ],
+              "relationName": "L3",
+              "modelMainId": "@com.horsecoder.memory/FLOW_CODE_SEMANTIC_FILTER",
+              "modelRelatedKey": [
+                "id"
+              ],
+              "modelRelatedId": "@com.horsecoder.memory/FLOW_CODE_AGGREGATE",
+              "relationTitle": "数据流",
+              "id": "@com.horsecoder.memory/L3"
+            },
+            "link": {
+              "id": "@com.horsecoder.memory/L3",
+              "relationId": "@com.horsecoder.memory/L3",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.memory/L4",
+      "name": "数据流",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 1245,
+          "y": 237.5
+        },
+        {
+          "x": 1380,
+          "y": 237.5
+        }
+      ],
+      "fromElementId": "@com.horsecoder.memory/FLOW_CODE_AGGREGATE",
+      "toElementId": "@com.horsecoder.memory/FLOW_CODE_ANSWER",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.memory/L4",
+            "relation": {
+              "relationType": "ONE2ONE",
+              "modelMainKey": [
+                "id"
+              ],
+              "relationName": "L4",
+              "modelMainId": "@com.horsecoder.memory/FLOW_CODE_AGGREGATE",
+              "modelRelatedKey": [
+                "id"
+              ],
+              "modelRelatedId": "@com.horsecoder.memory/FLOW_CODE_ANSWER",
+              "relationTitle": "数据流",
+              "id": "@com.horsecoder.memory/L4"
+            },
+            "link": {
+              "id": "@com.horsecoder.memory/L4",
+              "relationId": "@com.horsecoder.memory/L4",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    }
+  ]
+}

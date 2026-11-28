@@ -1,0 +1,224 @@
+{
+  "id": "@cn.edu.whu/FLOW_MEMORY_QUERY_CASE2",
+  "name": "FLOW_MEMORY_QUERY_CASE2",
+  "type": "flow",
+  "title": "case2 · 看治疗师频率（every week）",
+  "description": "骨架 K · 知识更新（取最新值） · 读链路加 Resolve：新旧两条 therapist 频率事实按 time 取最新，作答用\"every week\"。",
+  "params": [
+    {
+      "title": "上下文ID",
+      "name": "contextId",
+      "type": "String",
+      "notnull": true
+    },
+    {
+      "title": "问题",
+      "name": "question",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "title": "回答",
+      "name": "answer",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N3",
+      "type": "event",
+      "title": "case2 问题解析：看医生频率",
+      "reference": "FLOW_CODE_QUERY_PARSE",
+      "params": [
+        {
+          "title": "问题",
+          "name": "question",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "type": "event",
+      "title": "case2 查询扩展：therapist 同义词",
+      "reference": "FLOW_CODE_QUERY_EXPAND",
+      "params": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "type": "event",
+      "title": "case2 多路检索：Dr.Smith 频率事实",
+      "reference": "FLOW_CODE_RETRIEVE",
+      "params": [
+        {
+          "title": "上下文ID",
+          "name": "contextId",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "type": "event",
+      "title": "case2 冲突裁决：取最新频率",
+      "reference": "FLOW_CODE_RESOLVE",
+      "params": [
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N65",
+      "type": "event",
+      "title": "case2 语义筛选：every week",
+      "reference": "FLOW_CODE_SEMANTIC_FILTER",
+      "params": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "筛选结果",
+          "name": "filtered_result",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N8",
+      "type": "event",
+      "title": "case2 作答：every week",
+      "reference": "FLOW_CODE_ANSWER",
+      "params": [
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "计算结果",
+          "name": "computed_result",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "问题",
+          "name": "question",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "回答",
+          "name": "answer",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "N3",
+      "condition": "true"
+    },
+    {
+      "source": "N3",
+      "target": "N4",
+      "condition": "true"
+    },
+    {
+      "source": "N4",
+      "target": "N5",
+      "condition": "true"
+    },
+    {
+      "source": "N5",
+      "target": "N6",
+      "condition": "true"
+    },
+    {
+      "source": "N6",
+      "target": "N65",
+      "condition": "true"
+    },
+    {
+      "source": "N65",
+      "target": "N8",
+      "condition": "true"
+    },
+    {
+      "source": "N8",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}

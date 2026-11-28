@@ -1,0 +1,230 @@
+{
+  "id": "@cn.edu.whu/FLOW_MEMORY_QUERY_CASE5",
+  "name": "FLOW_MEMORY_QUERY_CASE5",
+  "type": "flow",
+  "title": "case5 · 给朋友做了什么（chocolate cake）",
+  "description": "骨架 T · 时间推理（日期差） · QueryExpand 扩展时间同义词 + Aggregate DATE_DIFF 定位\"几天前\"的事件日期，再按日期取事实。",
+  "params": [
+    {
+      "title": "上下文ID",
+      "name": "contextId",
+      "type": "String",
+      "notnull": true
+    },
+    {
+      "title": "问题",
+      "name": "question",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "results": [
+    {
+      "title": "回答",
+      "name": "answer",
+      "type": "String",
+      "notnull": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N3",
+      "type": "event",
+      "title": "case5 问题解析：几天前做了什么",
+      "reference": "FLOW_CODE_QUERY_PARSE",
+      "params": [
+        {
+          "title": "问题",
+          "name": "question",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "type": "event",
+      "title": "case5 查询扩展：couple of days 时间词",
+      "reference": "FLOW_CODE_QUERY_EXPAND",
+      "params": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "type": "event",
+      "title": "case5 多路检索：cooking 事实",
+      "reference": "FLOW_CODE_RETRIEVE",
+      "params": [
+        {
+          "title": "上下文ID",
+          "name": "contextId",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N65",
+      "type": "event",
+      "title": "case5 语义筛选：chocolate cake",
+      "reference": "FLOW_CODE_SEMANTIC_FILTER",
+      "params": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "筛选结果",
+          "name": "filtered_result",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N7",
+      "type": "event",
+      "title": "case5 确定性计算：定位\"几天前\"日期",
+      "reference": "FLOW_CODE_AGGREGATE",
+      "params": [
+        {
+          "title": "查询计划",
+          "name": "query_plan",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "筛选结果",
+          "name": "filtered_result",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "计算结果",
+          "name": "computed_result",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    },
+    {
+      "id": "N8",
+      "type": "event",
+      "title": "case5 作答：a chocolate cake",
+      "reference": "FLOW_CODE_ANSWER",
+      "params": [
+        {
+          "title": "证据",
+          "name": "evidence",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "计算结果",
+          "name": "computed_result",
+          "type": "String",
+          "notnull": true
+        },
+        {
+          "title": "问题",
+          "name": "question",
+          "type": "String",
+          "notnull": true
+        }
+      ],
+      "results": [
+        {
+          "title": "回答",
+          "name": "answer",
+          "type": "String",
+          "notnull": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "source": "start",
+      "target": "N3",
+      "condition": "true"
+    },
+    {
+      "source": "N3",
+      "target": "N4",
+      "condition": "true"
+    },
+    {
+      "source": "N4",
+      "target": "N5",
+      "condition": "true"
+    },
+    {
+      "source": "N5",
+      "target": "N65",
+      "condition": "true"
+    },
+    {
+      "source": "N65",
+      "target": "N7",
+      "condition": "true"
+    },
+    {
+      "source": "N7",
+      "target": "N8",
+      "condition": "true"
+    },
+    {
+      "source": "N8",
+      "target": "end",
+      "condition": "true"
+    }
+  ]
+}
