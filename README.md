@@ -25,8 +25,7 @@ week4 流程自进化组任务交付：在 rsi-flow 平台上用**人工编排�
 rsi-data-analysis/
 ├── README.md                         本文档
 ├── week4-报告-人工编排记忆结构.md        三档报告（基础/进阶/挑战），含 10 案例详细前后对照
-├── 10套人工编排结构分析.md               每题的编排设计 + 为什么这样设计 + 机制归纳
-├── 10cases-analysis.md                  为什么会这样 1-10（失败根因 → 编排 → 为什么有效）
+├── 10cases-analysis.md                  为什么会这样 1-10（失败根因 → 编排设计 → 为什么有效）
 ├── frontend/case1-10.json               人参与调整后的前端编排（画布 structure，节点名是每题专属）
 ├── backend/case1-10.json                人参与调整后的后端编排（flow JSON，节点 reference + routes）
 └── results.json                         运行结果 1-10（qid/标准答案/实际答案/耗时）
@@ -34,7 +33,7 @@ rsi-data-analysis/
 
 ## 核心成果
 
-- **修复成功率**：design 25/59 = 42.4%、validation 11/40 = 27.5%（baseline RAG 全错 0%），10 套针对性结构端到端 10/10。
+- **修复成功率**：10 套针对性结构端到端 **10/10 全对**（前端真实点击运行，逐题与 gold 比对）。
 - **5 类失败机制 → 4 骨架**：K 知识更新（取最新值）、T 时间推理（日期差）、M 多会话聚合（计数/求差）、P·U 偏好与对象（topic/同义词检索）。
 - **核心思想**：把 LLM 不可靠的环节下沉到确定性节点——Resolve 取最新、Aggregate 纯 Java 算数、QueryExpand 同义词、Retrieve 偏好 topic 匹配，Answer 只做「证据 + 计算结果 → 组织语言」。
 
