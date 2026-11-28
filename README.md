@@ -24,8 +24,7 @@ week4 流程自进化组任务交付：在 rsi-flow 平台上用**人工编排�
 ```
 rsi-data-analysis/
 ├── README.md                         本文档
-├── week4-报告-人工编排记忆结构.md        三档报告（基础/进阶/挑战），含 10 案例详细前后对照
-├── 10cases-analysis.md                  为什么会这样 1-10（失败根因 → 编排设计 → 为什么有效）
+├── 10cases-analysis.md                  三档报告（基础/进阶/挑战）+ 10 案例逐题详细分析（为什么会这样 1-10）
 ├── frontend/case1-10.json               人参与调整后的前端编排（画布 structure，节点名是每题专属）
 ├── backend/case1-10.json                人参与调整后的后端编排（flow JSON，节点 reference + routes）
 └── results.json                         运行结果 1-10（qid/标准答案/实际答案/耗时）
